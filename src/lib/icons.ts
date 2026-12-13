@@ -1,0 +1,240 @@
+import {
+  ImageDown,
+  AArrowDown,
+  AArrowUp,
+  StickyNote,
+  Settings2,
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
+  ArrowDown,
+  ArrowDownToLine,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpToLine,
+  Bold,
+  Brush,
+  Check,
+  ChevronDown,
+  Circle,
+  Code,
+  Copy,
+  Diamond,
+  Expand,
+  Eye,
+  EyeOff,
+  FilePlus,
+  Film,
+  FlipHorizontal2,
+  FolderOpen,
+  Grid2x2,
+  GripVertical,
+  Heading1,
+  Heading2,
+  Heading3,
+  Highlighter,
+  Image,
+  ImagePlus,
+  Italic,
+  Layers,
+  List,
+  ListChecks,
+  ListOrdered,
+  Lock,
+  Magnet,
+  Map,
+  Maximize2,
+  Minus,
+  Moon,
+  Paintbrush,
+  Palette,
+  Pause,
+  PenTool,
+  Pencil,
+  Pin,
+  PinOff,
+  Pipette,
+  Play,
+  Plus,
+  Quote,
+  Redo2,
+  Repeat,
+  RotateCcw,
+  Save,
+  Shapes,
+  SkipBack,
+  SkipForward,
+  SlidersHorizontal,
+  Sparkles,
+  Square,
+  Strikethrough,
+  Sun,
+  Trash2,
+  Type,
+  Undo2,
+  Unlink,
+  Unlock,
+  Volume2,
+  VolumeX,
+  X,
+  type IconNode,
+} from "lucide";
+
+function renderLucide(node: IconNode, size = 16, strokeWidth = 2.15): string {
+  const inner = node
+    .map(([tag, attrs]) => {
+      const attrStr = Object.entries(attrs)
+        .map(([k, v]) => `${k}="${String(v)}"`)
+        .join(" ");
+      return `<${tag} ${attrStr}/>`;
+    })
+    .join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" class="ico" aria-hidden="true">${inner}</svg>`;
+}
+
+const userSvg = (inner: string, size = 16, strokeWidth = 2.15) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" class="ico" aria-hidden="true">${inner}</svg>`;
+
+export const icons = {
+  // Theme-adaptive comic ink Norns badge logo (no hardcoded dark-only hexes)
+  logo: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="ico brand-logo-svg" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="5" fill="var(--c-accent)" stroke="var(--comic-border)" stroke-width="2.2"/>
+    <path d="M7.2 17V7L16.8 17V7" stroke="var(--on-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="7.2" cy="7" r="1.8" fill="var(--c-surface)" stroke="var(--comic-border)" stroke-width="1.3"/>
+    <circle cx="16.8" cy="17" r="1.8" fill="var(--c-surface)" stroke="var(--comic-border)" stroke-width="1.3"/>
+  </svg>`,
+
+  // Tool icons
+  select: userSvg(
+    `<path d="M12.034 12.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.943l-3.444 1.068a1 1 0 0 0-.66.66l-1.067 3.443a.5.5 0 0 1-.943.033z"/><path d="M21 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/>`,
+    16,
+  ),
+  lasso: userSvg(
+    `<path d="M7 22a5 5 0 0 1-2-4"/><path d="M7 16.93c.96.43 1.96.74 2.99.91"/><path d="M3.34 14A6.8 6.8 0 0 1 2 10c0-4.42 4.48-8 10-8s10 3.58 10 8a7.2 7.2 0 0 1-.33 2"/><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/><path d="M14.33 22h-.09a.35.35 0 0 1-.24-.32v-10a.34.34 0 0 1 .33-.34c.08 0 .15.03.21.08l7.34 6a.33.33 0 0 1-.21.59h-4.49l-2.57 3.85a.35.35 0 0 1-.28.14"/>`,
+    16,
+  ),
+  eraser: userSvg(
+    `<path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/><path d="m5.082 11.09 8.828 8.828"/>`,
+    16,
+  ),
+  draw: userSvg(
+    `<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>`,
+    16,
+  ),
+  frame: userSvg(
+    `<path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/><path d="M8 12h8"/><path d="M12 8v8"/>`,
+    16,
+  ),
+
+  // Integrated Window Controls (crisp comic ink strokes)
+  winMin: userSvg(`<line x1="5" y1="12" x2="19" y2="12"/>`, 14, 2.3),
+  winMax: userSvg(`<rect x="5" y="5" width="14" height="14" rx="2"/>`, 13, 2.2),
+  winRestore: userSvg(
+    `<rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/>`,
+    13,
+    2.1,
+  ),
+  winClose: userSvg(`<path d="M6 6l12 12"/><path d="M18 6L6 18"/>`, 14, 2.4),
+
+  // Viewer mode & Opacity & Theme quick toggle
+  viewerMode: userSvg(
+    `<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="3.2"/><path d="M7 12c1.2-2.2 3-3.2 5-3.2s3.8 1 5 3.2"/>`,
+    15,
+    2.1,
+  ),
+  exitViewer: userSvg(
+    `<rect x="3" y="4" width="18" height="16" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="20"/>`,
+    15,
+    2.1,
+  ),
+  opacityIcon: userSvg(
+    `<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/>`,
+    14,
+    2,
+  ),
+  grip: renderLucide(GripVertical, 14, 2.2),
+  sun: renderLucide(Sun, 15, 2.15),
+  moon: renderLucide(Moon, 15, 2.15),
+
+  // Remaining Lucide icons
+  text: renderLucide(Type, 16),
+  memo: renderLucide(StickyNote, 16),
+  exportImage: renderLucide(ImageDown, 15),
+  fontSmaller: renderLucide(AArrowDown, 15),
+  fontLarger: renderLucide(AArrowUp, 15),
+  settings: renderLucide(Settings2, 15),
+  shape: renderLucide(Shapes, 16),
+  media: renderLucide(ImagePlus, 16),
+  image: renderLucide(Image, 14),
+  video: renderLucide(Film, 14),
+  snap: renderLucide(Magnet, 15),
+  grid: renderLucide(Grid2x2, 15),
+  layers: renderLucide(Layers, 15),
+  inspector: renderLucide(SlidersHorizontal, 15),
+  undo: renderLucide(Undo2, 15),
+  redo: renderLucide(Redo2, 15),
+  save: renderLucide(Save, 15),
+  folder: renderLucide(FolderOpen, 15),
+  filePlus: renderLucide(FilePlus, 15),
+  fit: renderLucide(Maximize2, 15),
+  play: renderLucide(Play, 14),
+  pause: renderLucide(Pause, 14),
+  stepBack: renderLucide(SkipBack, 14),
+  stepForward: renderLucide(SkipForward, 14),
+  loop: renderLucide(Repeat, 14),
+  volume: renderLucide(Volume2, 14),
+  volumeMute: renderLucide(VolumeX, 14),
+  lock: renderLucide(Lock, 13),
+  unlock: renderLucide(Unlock, 13),
+  eye: renderLucide(Eye, 14),
+  eyeOff: renderLucide(EyeOff, 14),
+  trash: renderLucide(Trash2, 14),
+  copy: renderLucide(Copy, 14),
+  arrowUp: renderLucide(ArrowUp, 14),
+  arrowDown: renderLucide(ArrowDown, 14),
+  bringFront: renderLucide(ArrowUpToLine, 14),
+  sendBack: renderLucide(ArrowDownToLine, 14),
+  pin: renderLucide(Pin, 14),
+  pinOff: renderLucide(PinOff, 14),
+  unlink: renderLucide(Unlink, 14),
+  flipH: renderLucide(FlipHorizontal2, 14),
+  plus: renderLucide(Plus, 15),
+  minus: renderLucide(Minus, 15),
+  chevronDown: renderLucide(ChevronDown, 14),
+  map: renderLucide(Map, 15),
+  close: renderLucide(X, 14),
+  edit: renderLucide(Pencil, 13),
+  check: renderLucide(Check, 14),
+
+  // Shape sub-bar icons
+  rect: renderLucide(Square, 15),
+  rounded: userSvg(`<rect x="3" y="3" width="18" height="18" rx="5"/>`, 15),
+  ellipse: renderLucide(Circle, 15),
+  diamond: renderLucide(Diamond, 15),
+  arrowShape: renderLucide(ArrowRight, 15),
+
+  // Markdown toolbar icons
+  h1: renderLucide(Heading1, 14),
+  h2: renderLucide(Heading2, 14),
+  h3: renderLucide(Heading3, 14),
+  bold: renderLucide(Bold, 14),
+  italic: renderLucide(Italic, 14),
+  strike: renderLucide(Strikethrough, 14),
+  bulletList: renderLucide(List, 14),
+  orderedList: renderLucide(ListOrdered, 14),
+  checkList: renderLucide(ListChecks, 14),
+  quote: renderLucide(Quote, 14),
+  code: renderLucide(Code, 14),
+  alignLeft: renderLucide(AlignLeft, 14),
+  alignCenter: renderLucide(AlignCenter, 14),
+  alignRight: renderLucide(AlignRight, 14),
+  textColor: renderLucide(Palette, 14),
+  highlighter: renderLucide(Highlighter, 14),
+  fullscreen: renderLucide(Expand, 14),
+  sketchNote: renderLucide(Paintbrush, 15),
+  brush: renderLucide(Brush, 15),
+  penTool: renderLucide(PenTool, 15),
+  airbrush: renderLucide(Sparkles, 15),
+  eyedropper: renderLucide(Pipette, 15),
+  resetView: renderLucide(RotateCcw, 14),
+};
