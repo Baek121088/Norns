@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+src-tauri/target/
+src-tauri/WixTools/
+*.norns.tmp
+
+# Local editor / OS junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
